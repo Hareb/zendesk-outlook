@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zendesk Tickets</title>
+
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎫 Mes Tickets Zendesk</h1>
+                <button id="refresh-btn" class="btn-refresh" title="Actualiser">
+                    <span>🔄</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Configuration Section -->
+        <div id="config-section" class="config-section" style="display: none;">
+            <h3>Configuration</h3>
+            <div class="form-group">
+                <label for="zendesk-subdomain">Sous-domaine Zendesk:</label>
+                <input type="text" id="zendesk-subdomain" placeholder="votre-entreprise">
+                <small>.zendesk.com</small>
+            </div>
+            <div class="form-group">
+                <label for="zendesk-email">Email:</label>
+                <input type="email" id="zendesk-email" placeholder="agent@example.com">
+            </div>
+            <div class="form-group">
+                <label for="zendesk-token">API Token:</label>
+                <input type="password" id="zendesk-token" placeholder="Votre token API">
+            </div>
+            <button id="save-config-btn" class="btn-primary">Enregistrer</button>
+        </div>
+
+        <!-- Sender Info Section -->
+        <div id="sender-info" class="sender-info">
+            <h3>📧 Expéditeur</h3>
+            <div id="sender-details">
+                <p class="sender-email">-</p>
+                <div id="sender-tickets-status" class="status-badge">
+                    Chargement...
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tickets Section -->
+        <div class="tickets-section">
+            <h3>📋 Mes Tickets Ouverts</h3>
+            <div class="filter-bar">
+                <select id="status-filter">
+                    <option value="all">Tous les statuts</option>
+                    <option value="new">Nouveau</option>
+                    <option value="open">Ouvert</option>
+                    <option value="pending">En attente</option>
+                </select>
+                <select id="priority-filter">
+                    <option value="all">Toutes priorités</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="high">Haute</option>
+                    <option value="normal">Normale</option>
+                    <option value="low">Basse</option>
+                </select>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Chargement des tickets...</p>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <div id="tickets-list" class="tickets-list">
+                <!-- Les tickets seront insérés ici dynamiquement -->
+            </div>
+
+            <div id="no-tickets" class="no-tickets" style="display: none;">
+                <p>✅ Aucun ticket ouvert</p>
+            </div>
+        </div>
+
+        <footer>
+            <button id="settings-btn" class="btn-secondary">⚙️ Configuration</button>
+        </footer>
+    </div>
+
+    <script src="zendesk-api.js"></script>
+    <script src="taskpane.js"></script>
+</body>
+</html>
